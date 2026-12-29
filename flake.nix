@@ -10,6 +10,8 @@
     home-manager.url = "github:nix-community/home-manager/master";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     helix.url = "github:helix-editor/helix";
+    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+    rex.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -39,6 +41,10 @@
         kubernetes = ./modules/home/kubernetes.nix;
         mise = ./modules/home/mise.nix;
         podman = ./modules/home/podman.nix;
+        rex.imports = [
+          inputs.rex.homeManagerModules.default
+          ./modules/home/rex.nix
+        ];
         skills = ./modules/home/skills.nix;
       };
 
@@ -94,6 +100,7 @@
             homeManagerModules.base
             homeManagerModules.fish
             homeManagerModules.helix
+            homeManagerModules.rex
             languageModules.nix
           ];
         }).activationPackage;

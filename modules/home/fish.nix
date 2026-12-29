@@ -163,6 +163,10 @@ in
     };
   };
 
+  programs.jjui = {
+    enable = true;
+  };
+
   programs.ghostty.enableFishIntegration = true;
   programs.zoxide = {
     enable = true;

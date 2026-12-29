@@ -10,6 +10,11 @@ The `fish` Home Manager module installs devenv from `nixpkgs-unstable` and uses 
 native auto-activation hook. It keeps direnv available for editors such as Zed;
 add `dotfiles.homeManagerModules.direnv` to enable direnv's Fish hook as well.
 
+Add `dotfiles.homeManagerModules.rex` to install the Rex CLI and terminal
+definitions. On Linux it also starts a systemd user service. Set
+`services.rex.enable = false` on hosts without systemd. On macOS the Rex app
+manages the server. The module leaves `init.lua` untouched.
+
 For a Linux host or an existing Docker container with Nix installed:
 
 ```sh
