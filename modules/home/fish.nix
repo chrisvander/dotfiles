@@ -13,13 +13,6 @@ let
 in
 {
   xdg.configFile = {
-    "devenv/config.yaml".text = ''
-      version: 1
-      tui:
-        statusline:
-          enabled: false
-    '';
-
     "fish/completions" = {
       source = ../../config/fish/completions;
       recursive = true;
@@ -62,6 +55,9 @@ in
     enable = true;
     package = unstable.devenv;
     enableFishIntegration = true;
+    settings = {
+      tui.statusline.enabled = false;
+    };
   };
   programs.direnv = {
     enable = true;

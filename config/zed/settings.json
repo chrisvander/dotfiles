@@ -24,9 +24,9 @@
     },
     "codex-acp": {
       "default_config_options": {
-        "fast-mode": "off",
+        "fast-mode": true,
         "mode": "agent",
-        "reasoning_effort": "high",
+        "reasoning_effort": "medium",
         "model": "gpt-6-astra"
       },
       "favorite_config_option_values": {
@@ -51,7 +51,7 @@
       "enable_thinking": true
     },
     "inline_assistant_model": {
-      "model": "gpt-6.1-sol",
+      "model": "gpt-6.2-sol",
       "provider": "openai-subscribed"
     }
   },
@@ -104,7 +104,7 @@
   "vertical_scroll_margin": 20,
   "terminal": {
     "font_family": "MonaspiceNe Nerd Font Mono",
-    "dock": "right",
+    "dock": "bottom",
     "working_directory": "current_project_directory"
   },
   "languages": {
