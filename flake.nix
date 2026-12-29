@@ -40,7 +40,6 @@
         mise = ./modules/home/mise.nix;
         podman = ./modules/home/podman.nix;
         skills = ./modules/home/skills.nix;
-        mosh = ./modules/home/mosh.nix;
       };
 
       languageModules = {

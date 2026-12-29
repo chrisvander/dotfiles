@@ -22,7 +22,6 @@
         (with dotfiles.homeManagerModules; [
           fish
           helix
-          mosh
         ])
         ++ (with dotfiles.languageModules; [
           nix
