@@ -48,16 +48,6 @@
         skills = ./modules/home/skills.nix;
       };
 
-      languageModules = {
-        astro = ./modules/languages/astro.nix;
-        cpp = ./modules/languages/cpp.nix;
-        csharp = ./modules/languages/csharp.nix;
-        nix = ./modules/languages/nix.nix;
-        python = ./modules/languages/python.nix;
-        rust = ./modules/languages/rust.nix;
-        typescript = ./modules/languages/typescript.nix;
-      };
-
       darwinModules.homebrew = ./modules/darwin/homebrew.nix;
 
       exampleUser = {
@@ -68,11 +58,10 @@
         name = "Example User";
         email = "example@example.invalid";
       };
-      exampleModules = builtins.attrValues homeManagerModules ++ builtins.attrValues languageModules;
     in
     {
       lib = dotfilesLib;
-      inherit darwinModules homeManagerModules languageModules;
+      inherit darwinModules homeManagerModules;
 
       checks.aarch64-darwin = {
         example =
@@ -82,7 +71,7 @@
             homeStateVersion = "26.05";
             user = exampleUser;
             vcs = exampleVcs;
-            modules = exampleModules;
+            modules = builtins.attrValues homeManagerModules;
             darwinModules = [ darwinModules.homebrew ];
           }).system;
       };
@@ -101,7 +90,6 @@
             homeManagerModules.fish
             homeManagerModules.helix
             homeManagerModules.rex
-            languageModules.nix
           ];
         }).activationPackage;
 

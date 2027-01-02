@@ -5,9 +5,9 @@ installed and `nix-command` and `flakes` enabled. It manages the user's packages
 and dotfiles; it does not create an operating system or Docker image.
 
 Set `system` to `x86_64-linux` or `aarch64-linux` to match the host or container.
-Replace the user and VCS values, then select the Home Manager and language modules
-you need. The user must already exist. For a root container, use username `root`
-and home directory `/root`.
+Replace the user and VCS values, then select the Home Manager modules you
+need. The user must already exist. For a root container, use username `root` and
+home directory `/root`.
 
 Build without activating:
 

@@ -18,14 +18,10 @@
         email = "example@example.invalid";
       };
 
-      modules =
-        (with dotfiles.homeManagerModules; [
-          fish
-          helix
-        ])
-        ++ (with dotfiles.languageModules; [
-          nix
-        ]);
+      modules = with dotfiles.homeManagerModules; [
+        fish
+        helix
+      ];
     };
   };
 }

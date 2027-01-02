@@ -1,7 +1,7 @@
 # Local Darwin host
 
-Replace the example host and user values, then select the Home Manager and
-language modules this computer needs.
+Replace the example host and user values, then select the Home Manager
+modules this computer needs.
 
 Build without activating:
 

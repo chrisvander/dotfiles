@@ -3,8 +3,7 @@
 Reusable nix-darwin and Home Manager components. Real hostnames, user details,
 home directories, and VCS identity belong in a separate local host flake.
 
-Run `devenv shell` in this checkout for the Rust, JavaScript/TypeScript, and Nix
-development tools.
+Run `devenv shell` in this checkout for the Nix development tools.
 
 The `fish` Home Manager module installs devenv from `nixpkgs-unstable` and uses its
 native auto-activation hook. It keeps direnv available for editors such as Zed;
@@ -42,11 +41,9 @@ cd ~/Developer/dotfiles-host
 nix flake init -t github:chrisvander/dotfiles#darwin-host
 ```
 
-The generated `flake.nix` selects modules from `homeManagerModules` and
-language-specific toolchains and LSPs from `languageModules`.
-
-It also selects `darwinModules.homebrew`, which installs Homebrew itself. Add
-formulae and casks separately if you want them declaratively managed.
+The generated `flake.nix` selects modules from `homeManagerModules` and enables
+`darwinModules.homebrew`, which installs Homebrew itself. Add formulae and casks
+separately if you want them declaratively managed.
 
 Build it with the published dotfiles revision:
 

@@ -22,17 +22,12 @@
 
       darwinModules = with dotfiles.darwinModules; [ homebrew ];
 
-      modules =
-        with dotfiles.homeManagerModules;
-        [
-          base
-          fish
-          ghostty
-          helix
-        ]
-        ++ (with dotfiles.languageModules; [
-          nix
-        ]);
+      modules = with dotfiles.homeManagerModules; [
+        base
+        fish
+        ghostty
+        helix
+      ];
     };
   };
 }
