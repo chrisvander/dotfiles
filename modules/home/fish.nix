@@ -53,7 +53,22 @@ in
   programs.bottom.enable = true;
   programs.devenv = {
     enable = true;
-    package = unstable.devenv;
+    # The native Fish hook runs `devenv shell` without flags.
+    package = pkgs.symlinkJoin {
+      name = "devenv";
+      paths = [
+        (pkgs.writeShellScriptBin "devenv" ''
+          for arg in "$@"; do
+            case "$arg" in
+              --reload|--no-reload) exec ${lib.getExe unstable.devenv} "$@" ;;
+              --) break ;;
+            esac
+          done
+          exec ${lib.getExe unstable.devenv} --no-reload "$@"
+        '')
+        unstable.devenv
+      ];
+    };
     enableFishIntegration = true;
     settings = {
       tui.statusline.enabled = false;
